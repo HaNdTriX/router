@@ -9,12 +9,21 @@ import type { RouteMap, RouteMapGeneric } from './route-map'
 /**
  * @internal
  */
-export type RouteRecordRedirectOption =
-  | RouteLocationRaw
-  | ((
-      to: RouteLocation,
-      from: RouteLocationNormalizedLoaded
-    ) => RouteLocationRaw)
+export type RouteRecordRedirectOption<
+  Name extends RouteRecordNameGeneric = RouteRecordNameGeneric,
+> = Name extends keyof RouteMap
+  ?
+      | RouteLocationRaw<Name>
+      | ((
+          to: RouteLocation<Name>,
+          from: RouteLocationNormalizedLoaded<Name>
+        ) => RouteLocationRaw<Name> | string)
+  :
+      | RouteLocationRaw
+      | ((
+          to: RouteLocation,
+          from: RouteLocationNormalizedLoaded
+        ) => RouteLocationRaw | string)
 
 /**
  * Generic version of {@link RouteRecordName}.

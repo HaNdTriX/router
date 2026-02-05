@@ -1,6 +1,9 @@
-// TODO: this file should be splitted into different features  since it's not about runtime anymore
 import type { TypesConfig } from '../config'
 import type { RouteRecordRaw } from '../types'
+import type {
+  RouteRecordNameGeneric,
+  RouteRecordRedirectOption,
+} from '../typed-routes'
 
 /**
  * Helper to define page properties with file-based routing.
@@ -46,14 +49,25 @@ export function _mergeRouteRecord(
 /**
  * Type to define a page. Can be augmented to add custom properties.
  */
-export interface DefinePage extends Partial<
-  Omit<RouteRecordRaw, 'children' | 'components' | 'component' | 'name'>
+export interface DefinePage<
+  Name extends RouteRecordNameGeneric = RouteRecordNameGeneric,
+> extends Partial<
+  Omit<
+    RouteRecordRaw,
+    'children' | 'components' | 'component' | 'name' | 'redirect'
+  >
 > {
+  /**
+   * Where to redirect if the route is directly matched. The redirection happens
+   * before any navigation guard and triggers a new navigation with the new
+   * target location.
+   */
+  redirect?: RouteRecordRedirectOption<Name>
   /**
    * A route name. If not provided, the name will be generated based on the file path.
    * Can be set to `false` to remove the name from types.
    */
-  name?: string | false
+  name?: Name | false
 
   /**
    * Custom parameters for the route. Requires `experimental.paramParsers` enabled.
